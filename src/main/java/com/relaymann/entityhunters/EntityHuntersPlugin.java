@@ -13,7 +13,10 @@ public final class EntityHuntersPlugin extends JavaPlugin {
     @Override
     public void onEnable() {
         saveDefaultConfig();
-        verifyRequiredPlugins();
+        if (!verifyRequiredPlugins()) {
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
 
         try {
             database = new DatabaseManager(this);
@@ -37,15 +40,15 @@ public final class EntityHuntersPlugin extends JavaPlugin {
         }
     }
 
-    private void verifyRequiredPlugins() {
+    private boolean verifyRequiredPlugins() {
         String[] required = {"ModelEngine", "packetevents", "PlaceholderAPI", "MythicMobs"};
         for (String pluginName : required) {
             if (getServer().getPluginManager().getPlugin(pluginName) == null) {
                 getLogger().severe("Missing required dependency: " + pluginName);
-                getServer().getPluginManager().disablePlugin(this);
-                return;
+                return false;
             }
         }
+        return true;
     }
 
     private boolean handleCommand(CommandSender sender, Command command, String label, String[] args) {
