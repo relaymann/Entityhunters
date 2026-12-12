@@ -1,0 +1,21 @@
+# Entity Hunters configuration
+settings:
+  debug: false
+
+worldguard:
+  enabled: true
+  protect-structures: true
+  protect-headquarters: true
+  protect-entity-locations: false
+
+spawning:
+  enabled: true
+  # Entity-specific spawn rules will be added under each category.
+  categories:
+    anomalies: true
+    classics: true
+    realistic: true
+    ghosts: true
+
+database:
+  file: entityhunters.db
