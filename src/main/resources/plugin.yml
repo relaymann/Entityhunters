@@ -1,0 +1,26 @@
+name: EntityHunters
+version: 0.1.0-SNAPSHOT
+main: com.relaymann.entityhunters.EntityHuntersPlugin
+api-version: '26.3'
+author: relaymann
+description: Open-world paranormal entity hunting and containment.
+depend:
+  - ModelEngine
+  - packetevents
+  - PlaceholderAPI
+  - MythicMobs
+softdepend:
+  - WorldGuard
+commands:
+  entityhunters:
+    description: Entity Hunters administration and status command.
+    usage: /entityhunters [status|reload]
+    aliases: [eh]
+permissions:
+  entityhunters.admin:
+    description: Allows Entity Hunters administration commands.
+    default: op
+libraries:
+  - org.xerial:sqlite-jdbc:3.51.1.0
+  - com.zaxxer:HikariCP:7.0.2
+  - org.slf4j:slf4j-api:2.0.17
